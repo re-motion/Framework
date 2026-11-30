@@ -6,7 +6,7 @@
     <UseWebForms>true</UseWebForms>
     <TargetFrameworks>net10.0</TargetFrameworks>
     <OutputPath>bin</OutputPath>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
     <IsPackable>false</IsPackable>
     <Nullable>disable</Nullable>
   </PropertyGroup>
