@@ -72,7 +72,7 @@ public class BatchedDeleteDbCommandBuilderTest : StandardMappingTest
         Is.EqualTo(
             $"""
             DELETE [T]
-            FROM [Table] [T]
+            FROM [Table] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -98,7 +98,7 @@ public class BatchedDeleteDbCommandBuilderTest : StandardMappingTest
         Is.EqualTo(
             $"""
             DELETE [T]
-            FROM [customscheme].[Table] [T]
+            FROM [customscheme].[Table] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -132,13 +132,13 @@ public class BatchedDeleteDbCommandBuilderTest : StandardMappingTest
         Is.EqualTo(
             $"""
             DELETE [T]
-            FROM [Table1] [T]
+            FROM [Table1] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table1 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             DELETE [T]
-            FROM [Table2] [T]
+            FROM [Table2] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table2 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             DELETE [T]
-            FROM [Table3] [T]
+            FROM [Table3] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table3 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -172,13 +172,13 @@ public class BatchedDeleteDbCommandBuilderTest : StandardMappingTest
         Is.EqualTo(
             $"""
             DELETE [T]
-            FROM [customscheme].[Table1] [T]
+            FROM [customscheme].[Table1] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table1 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             DELETE [T]
-            FROM [customscheme].[Table2] [T]
+            FROM [customscheme].[Table2] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table2 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             DELETE [T]
-            FROM [customscheme].[Table3] [T]
+            FROM [customscheme].[Table3] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Delete_Table3 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }

@@ -334,7 +334,7 @@ namespace Remotion.Data.DomainObjects.UnitTests.Persistence.Rdbms.SqlServer.Inte
           SET
           [T].[SupervisorID] = [P].[SupervisorID],
           [T].[Name] = CASE WHEN [P].[Name__IsSet] = 1 THEN [P].[Name] ELSE [T].[Name] END
-          FROM [Employee] [T]
+          FROM [Employee] [T] WITH(FORCESEEK)
           INNER JOIN @TVP_Update_Employee [P] ON [P].[ID] = [T].[ID];
           """,
           Tuple.Create("@TVP_Update_Employee", DbType.Object, (object)expectedUpdateTvpValue)
@@ -344,7 +344,7 @@ namespace Remotion.Data.DomainObjects.UnitTests.Persistence.Rdbms.SqlServer.Inte
           sequence,
           """
           DELETE [T]
-          FROM [Employee] [T]
+          FROM [Employee] [T] WITH(FORCESEEK)
           INNER JOIN @TVP_Delete_Employee [P] ON [P].[ID] = [T].[ID];
           """,
           Tuple.Create("@TVP_Delete_Employee", DbType.Object, (object)expectedDeleteTvpValue));
