@@ -261,9 +261,9 @@ public class SmartPage : Page, ISmartPage, ISmartNavigablePage
   protected override void Render (HtmlTextWriter writer)
   {
     if (IsCspEnabled)
-      Response.Headers.Add("Content-Security-Policy", GetCspHeader().ToString());
+      Response.Headers.Set("Content-Security-Policy", GetCspHeader().ToString());
     if (IsCspReportOnlyEnabled)
-      Response.Headers.Add("Content-Security-Policy-Report-Only", GetCspReportOnlyHeader().ToString());
+      Response.Headers.Set("Content-Security-Policy-Report-Only", GetCspReportOnlyHeader().ToString());
 
     base.Render(writer);
   }
