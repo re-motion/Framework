@@ -232,6 +232,7 @@ namespace Remotion.Web.ExecutionEngine
 
     private void Form_LoadPostData (object? sender, EventArgs e)
     {
+      // This line causes the bug RM-9804, where `ExecuteNextStep` causes unwanted renders
       _page.Visible = true;
 
       NameValueCollection? postBackCollection = _page.GetPostBackCollection();

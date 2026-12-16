@@ -75,7 +75,7 @@ public class BatchedUpdateDbCommandBuilderTest : StandardMappingTest
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [Table] [T]
+            FROM [Table] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -104,7 +104,7 @@ public class BatchedUpdateDbCommandBuilderTest : StandardMappingTest
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = [P].[col2]
-            FROM [customscheme].[Table] [T]
+            FROM [customscheme].[Table] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -141,19 +141,19 @@ public class BatchedUpdateDbCommandBuilderTest : StandardMappingTest
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [Table1] [T]
+            FROM [Table1] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table1 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             UPDATE [T]
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [Table2] [T]
+            FROM [Table2] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table2 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             UPDATE [T]
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [Table3] [T]
+            FROM [Table3] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table3 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
@@ -190,19 +190,19 @@ public class BatchedUpdateDbCommandBuilderTest : StandardMappingTest
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [customscheme].[Table1] [T]
+            FROM [customscheme].[Table1] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table1 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             UPDATE [T]
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [customscheme].[Table2] [T]
+            FROM [customscheme].[Table2] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table2 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             UPDATE [T]
             SET
             [T].[col1] = [P].[col1],
             [T].[col2] = CASE WHEN [P].[col2__IsSet] = 1 THEN [P].[col2] ELSE [T].[col2] END
-            FROM [customscheme].[Table3] [T]
+            FROM [customscheme].[Table3] [T] WITH(FORCESEEK)
             INNER JOIN @TVP_Update_Table3 [P] ON [P].[{c_idColumn}] = [T].[{c_idColumn}];
             """));
   }
