@@ -109,7 +109,7 @@ public class BatchedUpdateDbCommandBuilder : DbCommandBuilder
          UPDATE {tableAlias}
          SET
          {combinedSets}
-         FROM {schemaName}{tableName} {tableAlias}
+         FROM {schemaName}{tableName} {tableAlias} WITH(FORCESEEK)
          INNER JOIN {parameterName} {parameterAlias} ON {parameterAlias}.[{_storageNameProvider.GetIDColumnName()}] = {tableAlias}.[{_storageNameProvider.GetIDColumnName()}]{SqlDialect.StatementDelimiter}
          """);
   }
