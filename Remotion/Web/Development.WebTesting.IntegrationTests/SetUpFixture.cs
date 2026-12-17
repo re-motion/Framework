@@ -15,7 +15,9 @@
 // along with re-motion; if not, see http://www.gnu.org/licenses.
 // 
 using System;
+using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using log4net.Config;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
@@ -34,8 +36,7 @@ using Remotion.Web.Development.WebTesting.IntegrationTests.Infrastructure;
 [assembly: IgnoreBrowserLogMessage("https://blogs.windows.com/.*")]
 
 namespace Remotion.Web.Development.WebTesting.IntegrationTests
-{
-  [SetUpFixture]
+{  [SetUpFixture]
   public class SetUpFixture
   {
     private WebTestSetUpFixtureHelper _setUpFixtureHelper;
@@ -43,6 +44,8 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
     [OneTimeSetUp]
     public void OneTimeSetUp ()
     {
+      ProcessJob.AttachCurrentProcess();
+
       AppContext.SetSwitch("Switch.System.Net.DontEnableSchUseStrongCrypto", false);
 
       try

@@ -16,6 +16,7 @@
 // 
 using System;
 using System.Reflection;
+using NUnit.Framework;
 
 //
 // General Information about an assembly is controlled through the following 
@@ -24,3 +25,4 @@ using System.Reflection;
 //
 
 [assembly: AssemblyCulture("")]
+[assembly: Parallelizable(ParallelScope.Fixtures)]

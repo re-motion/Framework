@@ -44,9 +44,16 @@ namespace Remotion.Web.Development.WebTesting.WebDriver.Factories
         if (File.Exists(logFile))
           continue;
 
-        using (File.Open(logFile, FileMode.CreateNew))
+        try
         {
-          //NOP
+          using (File.Open(logFile, FileMode.CreateNew))
+          {
+            //NOP
+          }
+        }
+        catch (IOException)
+        {
+          continue;
         }
 
         // Log file name in order to give the user the chance to correlate the log file to test executions.

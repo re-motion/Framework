@@ -41,6 +41,8 @@ namespace Remotion.ObjectBinding.Web.IntegrationTests
     [OneTimeSetUp]
     public void OneTimeSetUp ()
     {
+      ProcessJob.AttachCurrentProcess();
+
       var loggerFactory = new LoggerFactory(new[] { new Log4NetLoggerProvider() });
       WebTestSettings.SetCurrent(WebTestSettings.CreateAppConfigBasedWebTestSettings(loggerFactory));
 

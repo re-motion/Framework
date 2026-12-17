@@ -88,13 +88,18 @@ namespace Remotion.Web.Development.WebTesting
   /// </remarks>
   public class WebTestHelper
   {
+    private static readonly object s_lock = new();
+
     /// <summary>
     /// Creates a new <see cref="WebTestHelper"/> with configuration based on <see cref="WebTestConfigurationFactory"/>.
     /// </summary>
     [PublicAPI]
     public static WebTestHelper CreateFromConfiguration ()
     {
-      return new WebTestHelper(new WebTestConfigurationFactory());
+      lock (s_lock)
+      {
+        return new WebTestHelper(new WebTestConfigurationFactory());
+      }
     }
 
     /// <summary>
@@ -108,7 +113,10 @@ namespace Remotion.Web.Development.WebTesting
     public static WebTestHelper CreateFromConfiguration<TFactory> ()
         where TFactory : WebTestConfigurationFactory, new()
     {
-      return new WebTestHelper(new TFactory());
+      lock (s_lock)
+      {
+        return new WebTestHelper(new TFactory());
+      }
     }
 
     private readonly ILoggerFactory _loggerFactory;
@@ -184,7 +192,7 @@ namespace Remotion.Web.Development.WebTesting
       // Confusion could theoretically happen when calling Coypu.BrowserSession.FindWindow(string locator), as the window gets found per title.
       // This method only gets called when using ExpectNewWindow or ExpectNewPopWindow.
       // See RM-6731.
-      EnsureAllBrowserWindowsAreClosed();
+      // EnsureAllBrowserWindowsAreClosed();
 
       _mainBrowserSession = CreateNewBrowserSession(windowSize, configurationOverride);
       _logger.LogInformation("Browser: {0}, version {1}", _mainBrowserSession.Driver.GetBrowserName(), _mainBrowserSession.Driver.GetBrowserVersion());

@@ -146,15 +146,7 @@ namespace Remotion.Web.Development.WebTesting.WebDriver.Configuration.Edge
 
     private string CreateUnusedUserDirectoryPath ()
     {
-      string userDirectory;
-      var userDirectoryID = 0;
-      do
-      {
-        userDirectory = Path.Combine(UserDirectoryRoot, string.Join(c_userDataFolderPrefix, userDirectoryID));
-        userDirectoryID++;
-      } while (Directory.Exists(userDirectory));
-
-      return userDirectory;
+      return Path.Combine(UserDirectoryRoot, string.Join(c_userDataFolderPrefix, Path.GetRandomFileName()));
     }
 
     public override IBrowserFactory BrowserFactory => new EdgeBrowserFactory(this, LoggerFactory);

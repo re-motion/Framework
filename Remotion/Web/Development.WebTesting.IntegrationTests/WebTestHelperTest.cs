@@ -35,6 +35,7 @@ using Remotion.Web.Development.WebTesting.WebDriver.Configuration.Edge;
 namespace Remotion.Web.Development.WebTesting.IntegrationTests
 {
   [TestFixture]
+  [NonParallelizable]
   public class WebTestHelperTest
   {
     private static readonly HashSet<string> s_relevantProcessNames = new()
