@@ -178,7 +178,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ScreenshotCreation
       var id = GetDatePickerID(dateTimeValue);
       var result = dateTimeValue.Context.RootScope.FindId(id, Options.NoWait);
 
-      return result.ExistsWorkaround();
+      return result.Exists();
     }
 
     private static void WaitUntilVisible (IFluentScreenshotElementWithCovariance<ScreenshotBocDateTimeValuePicker> fluentDatePicker, TimeSpan timeout)

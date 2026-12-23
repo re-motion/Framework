@@ -195,7 +195,7 @@ namespace Remotion.Web.Development.WebTesting
       var matchBackup = scope.ElementFinder.Options.Match;
       scope.ElementFinder.Options.Match = Match.Single;
 
-      var scopeExists = scope.ExistsWorkaround();
+      var scopeExists = scope.Exists();
 
       scope.ElementFinder.Options.Match = matchBackup;
 

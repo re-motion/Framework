@@ -61,7 +61,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ControlObjects.Selec
 
       var scope = FindScopePerDisplayName(context, displayName);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -75,7 +75,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ControlObjects.Selec
 
       var scope = FindScopePerDisplayName(context, displayName);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>
@@ -99,7 +99,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ControlObjects.Selec
 
       var scope = FindScopePerDomainProperty(context, domainProperty, domainClass);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -114,7 +114,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ControlObjects.Selec
 
       var scope = FindScopePerDomainProperty(context, domainProperty, domainClass);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     private ElementScope FindScopePerDisplayName (ControlSelectionContext context, string displayName)

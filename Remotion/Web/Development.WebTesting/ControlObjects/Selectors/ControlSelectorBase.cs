@@ -46,7 +46,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindPerHtmlID(context, htmlID);
 
-      if (!scope.ExistsWorkaround())
+      if (!scope.Exists())
         return null;
 
       return CreateControlObject(context, scope);
@@ -60,7 +60,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindPerHtmlID(context, htmlID);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>
@@ -70,7 +70,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
       ArgumentException.ThrowIfNullOrEmpty(localID);
 
       var scope = FindPerLocalID(context, localID);
-      if (!scope.ExistsWorkaround())
+      if (!scope.Exists())
         scope = FindPerHtmlID(context, localID);
 
       return CreateControlObject(context, scope);
@@ -83,11 +83,11 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
       ArgumentException.ThrowIfNullOrEmpty(localID);
 
       var scope = FindPerLocalID(context, localID);
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       scope = FindPerHtmlID(context, localID);
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -100,11 +100,11 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
       ArgumentException.ThrowIfNullOrEmpty(localID);
 
       var scope = FindPerLocalID(context, localID);
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return true;
 
       scope = FindPerHtmlID(context, localID);
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <summary>

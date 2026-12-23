@@ -147,7 +147,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
       anchor.Click(new WebTestActionOptions() { CompletionDetectionStrategy = new NullCompletionDetectionStrategy() });
 
       //Call Exists workaround because scope is not updated properly
-      home.Scope.FindCss(startSelector + " > span > h1").ExistsWorkaround();
+      home.Scope.FindCss(startSelector + " > span > h1").Exists();
 
       //Wait for Message header to exist
       home.Scope.FindCss(startSelector + " > span > h1").Exists();

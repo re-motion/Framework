@@ -61,7 +61,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
       webButton.ElementFinder.Options.Timeout = TimeSpan.FromMinutes(5);
 
       var stopwatch = Stopwatch.StartNew();
-      var exists = webButton.ExistsWorkaround();
+      var exists = webButton.Exists();
 
       Assert.That(exists, Is.EqualTo(false));
       // 1 Minute should account for any slow timing issue while still assuring that not the full Timeout of 5 Minute was used.
@@ -78,7 +78,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
 
       webButton.ElementFinder.Options.Timeout = customTimeout;
 
-      webButton.ExistsWorkaround();
+      webButton.Exists();
 
       Assert.That(webButton.ElementFinder.Options.Timeout, Is.EqualTo(customTimeout));
     }
@@ -93,7 +93,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
 
       webButton.ElementFinder.Options.Timeout = customTimeout;
 
-      webButton.ExistsWorkaround();
+      webButton.Exists();
 
       Assert.That(webButton.ElementFinder.Options.Timeout, Is.EqualTo(customTimeout));
     }
@@ -105,16 +105,16 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
 
       var toggleVisibilityButton = home.WebButtons().GetByLocalID("ToggleVisibilityButton");
       var visibilityButton = home.Anchors().GetByLocalID("VisibilityButton");
-      Assert.That(visibilityButton.Scope.ExistsWorkaround(), Is.True);
+      Assert.That(visibilityButton.Scope.Exists(), Is.True);
 
       toggleVisibilityButton.Click(Opt.ContinueWhen(Wxe.PostBackCompleted));
-      Assert.That(visibilityButton.Scope.ExistsWorkaround(), Is.False);
+      Assert.That(visibilityButton.Scope.Exists(), Is.False);
 
       toggleVisibilityButton.Click(Opt.ContinueWhen(Wxe.PostBackCompleted));
-      Assert.That(visibilityButton.Scope.ExistsWorkaround(), Is.True);
+      Assert.That(visibilityButton.Scope.Exists(), Is.True);
 
       toggleVisibilityButton.Click(Opt.ContinueWhen(Wxe.PostBackCompleted));
-      Assert.That(visibilityButton.Scope.ExistsWorkaround(), Is.False);
+      Assert.That(visibilityButton.Scope.Exists(), Is.False);
     }
 
     private WebFormsTestPageObject Start ()

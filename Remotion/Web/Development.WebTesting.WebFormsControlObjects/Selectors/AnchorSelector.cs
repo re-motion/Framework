@@ -50,7 +50,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindCss(c_htmlAnchorTag);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -72,7 +72,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindCss(c_htmlAnchorTag, Options.Single);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -94,7 +94,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindXPath(string.Format("(.//{0})[{1}]", c_htmlAnchorTag, oneBasedIndex));
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -107,7 +107,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindXPath(string.Format("(.//{0})[{1}]", c_htmlAnchorTag, oneBasedIndex));
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>
@@ -130,7 +130,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
       var scope = context.Scope.FindXPath(
           string.Format("(.//{0})[.={1}]", c_htmlAnchorTag, DomSelectorUtility.CreateMatchValueForXPath(textContent)));
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -144,7 +144,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindXPath(string.Format("(.//{0})[.={1}]", c_htmlAnchorTag, DomSelectorUtility.CreateMatchValueForXPath(textContent)));
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>

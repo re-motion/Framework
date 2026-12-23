@@ -29,6 +29,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
   public class AspNetRequestErrorDetectionStrategyTest : IntegrationTest
   {
     [Test]
+    [Repeat(100)]
     [PerformBrowserLogCheck(false)]
     public void Parse_PostbackError ()
     {
@@ -74,7 +75,7 @@ namespace Remotion.Web.Development.WebTesting.IntegrationTests
       anchor.Click(new WebTestActionOptions() { CompletionDetectionStrategy = new NullCompletionDetectionStrategy() });
 
       //Call Exists workaround because scope is not updated properly
-      home.Scope.FindCss("body > span > h1").ExistsWorkaround();
+      home.Scope.FindCss("body > span > h1").Exists();
 
       //Wait for Message header to exist
       home.Scope.FindCss("body > span > h1").Exists();

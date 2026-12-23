@@ -202,7 +202,7 @@ namespace Remotion.ObjectBinding.Web.Development.WebTesting.ControlObjects
     {
       var dateScope = Scope.FindChild("DateValue");
 
-      if (!dateScope.ExistsWorkaround())
+      if (!dateScope.Exists())
         return Scope.FindChild("TimeValue");
 
       return dateScope;

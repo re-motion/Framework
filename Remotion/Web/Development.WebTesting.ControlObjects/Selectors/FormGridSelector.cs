@@ -51,7 +51,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopePerTitle(context, title);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -65,7 +65,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopePerTitle(context, title);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>

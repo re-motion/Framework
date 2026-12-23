@@ -48,7 +48,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindCss(c_htmlDropDownListTag);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -70,7 +70,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
 
       var scope = context.Scope.FindCss(c_htmlDropDownListTag, Options.Single);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -94,7 +94,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
       var xPathSelector = string.Format("(.//{0})[{1}]", c_htmlDropDownListTag, oneBasedIndex);
       var scope = context.Scope.FindXPath(xPathSelector);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -108,7 +108,7 @@ namespace Remotion.Web.Development.WebTesting.WebFormsControlObjects.Selectors
       var xPathSelector = string.Format("(.//{0})[{1}]", c_htmlDropDownListTag, oneBasedIndex);
       var scope = context.Scope.FindXPath(xPathSelector);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     /// <inheritdoc/>

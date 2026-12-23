@@ -70,7 +70,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopeByFirstOccurence(context);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -95,8 +95,10 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopeByFirstOccurence(context);
 
-      if (!scope.ExistsWithEnsureSingleWorkaround())
+      if (!scope.Exists())
         return null;
+
+      scope.EnsureSingle();
 
       return CreateControlObject(context, scope);
     }
@@ -118,7 +120,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopePerIndex(context, oneBasedIndex);
 
-      if (scope.ExistsWorkaround())
+      if (scope.Exists())
         return CreateControlObject(context, scope);
 
       return null;
@@ -131,7 +133,7 @@ namespace Remotion.Web.Development.WebTesting.ControlObjects.Selectors
 
       var scope = FindScopePerIndex(context, oneBasedIndex);
 
-      return scope.ExistsWorkaround();
+      return scope.Exists();
     }
 
     private ElementScope FindScopeByFirstOccurence (ControlSelectionContext context)
